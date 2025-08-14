@@ -21,6 +21,8 @@ export interface ButtonProps {
     label: string;
     /** Obsługa kliknięcia */
     onClick?: () => void;
+    /** Dodatkowa klasa CSS dla przycisku */
+    className?: string;
 }
 
 /**
@@ -36,15 +38,14 @@ export function Button({
     label,
     onClick,
     ...props
-}: ButtonProps) {
+}: Readonly<ButtonProps>) {
     const mode = primary ? 'storybook-button--primary' : 'storybook-button--secondary';
     return (
         <button
             type="button"
-            className={['storybook-button', `storybook-button--${size}`, mode].join(' ')}
+            className={['storybook-button', `storybook-button--${size}`, mode, props.className].filter(Boolean).join(' ')}
             style={{ backgroundColor }}
             onClick={onClick}
-            {...props}
             aria-label={label}
         >
             {label}

@@ -75,6 +75,10 @@ export function MyButton() {
 
 ## Component Structure & Automation
 
+## Mandatory Render Test
+
+- **Each component must have a mandatory render test in its Storybook file (e.g. `Render` story) that verifies the component renders correctly.**
+
 ## TSDoc Commenting Requirement
 
 - **All TypeScript files (`.ts`, `.tsx`) must be fully commented using TSDoc format.**

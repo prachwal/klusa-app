@@ -53,9 +53,8 @@ export const Small: Story = {
     },
 };
 
-export const App: Story = {
+export const Render: Story = {
     args: {
-        primary: false,
         label: "Button"
     }
 };

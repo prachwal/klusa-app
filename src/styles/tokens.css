@@ -1,0 +1,99 @@
+/* Motyw jasny przez ThemeProvider */
+.light,
+.light :root {
+    --color-primary: #555AB9 !important;
+    --color-primary-hover: #2d2f6b !important;
+    --color-surface: #fff !important;
+    --color-on-primary: #fff !important;
+    --color-shadow: rgba(85, 90, 185, 0.08) !important;
+    --color-border: rgba(0, 0, 0, 0.1) !important;
+    --color-text: #333 !important;
+    --color-primary-aa: #646cffaa !important;
+    --color-react-aa: #61dafbaa !important;
+    --color-muted: #888 !important;
+    --color-success-bg: #e7fdd8 !important;
+    --color-success-text: #357a14 !important;
+    --color-info: #1ea7fd !important;
+    --color-primary-light: #646cff !important;
+    --color-primary-alt: #535bf2 !important;
+    --color-bg-dark: #242424 !important;
+    --color-bg-darker: #1a1a1a !important;
+    --color-text-dark: #213547 !important;
+    --color-on-surface: rgba(255, 255, 255, 0.87) !important;
+    --color-bg-light: #f9f9f9 !important;
+}
+
+/* Design tokens: kolory KLUSA-APP */
+:root {
+    --color-primary: #555AB9;
+    --color-primary-hover: #2d2f6b;
+    --color-surface: #fff;
+    --color-on-primary: #fff;
+    --color-shadow: rgba(85, 90, 185, 0.08);
+    --color-border: rgba(0, 0, 0, 0.1);
+    --color-text: #333;
+    --color-primary-aa: #646cffaa;
+    --color-react-aa: #61dafbaa;
+    --color-muted: #888;
+    --color-success-bg: #e7fdd8;
+    --color-success-text: #357a14;
+    --color-info: #1ea7fd;
+    --color-primary-light: #646cff;
+    --color-primary-alt: #535bf2;
+    --color-bg-darker: #1a1a1a;
+    --color-text-dark: #213547;
+    --color-on-surface: rgba(255, 255, 255, 0.87);
+    --color-bg-light: #f9f9f9;
+}
+
+.light body {
+    background-color: var(--color-bg-light, #f9f9f9) !important;
+}
+
+.dark body {
+    background-color: var(--color-bg-dark, #181824) !important;
+}
+
+/* Motyw ciemny przez ThemeProvider */
+.dark,
+.dark :root {
+    --color-surface: #181824 !important;
+    --color-on-primary: #181824 !important;
+    --color-text: #eaeaea !important;
+    --color-bg-dark: #181824 !important;
+    --color-bg-darker: #101018 !important;
+    --color-border: rgba(255, 255, 255, 0.08) !important;
+    --color-on-surface: rgba(255, 255, 255, 0.87) !important;
+    --color-bg-light: #232336 !important;
+    --color-muted: #888 !important;
+    --color-success-bg: #1e2d1e !important;
+    --color-success-text: #a6e3a1 !important;
+    --color-info: #82aaff !important;
+    --color-primary: #555AB9 !important;
+    --color-primary-hover: #2d2f6b !important;
+    --color-primary-light: #646cff !important;
+    --color-primary-alt: #535bf2 !important;
+}
+
+/* Motyw ciemny przez preferencje systemowe */
+/* Przeniesiono na koniec pliku, aby nie nadpisywał ThemeProvider */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-surface: #181824;
+        --color-on-primary: #181824;
+        --color-text: #eaeaea;
+        --color-bg-dark: #181824;
+        --color-bg-darker: #101018;
+        --color-border: rgba(255, 255, 255, 0.08);
+        --color-on-surface: rgba(255, 255, 255, 0.87);
+        --color-bg-light: #232336;
+        --color-muted: #888;
+        --color-success-bg: #1e2d1e;
+        --color-success-text: #a6e3a1;
+        --color-info: #82aaff;
+        --color-primary: #555AB9;
+        --color-primary-hover: #2d2f6b;
+        --color-primary-light: #646cff;
+        --color-primary-alt: #535bf2;
+    }
+}

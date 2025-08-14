@@ -1,18 +1,22 @@
 # Header Documentation
 
-## Usage
-```tsx
-import { Header } from './Header';
+---
+# Header
 
-<Header text="Welcome" />
-```
+Komponent nagłówka aplikacji KLUSA. Wyświetla tytuł, logo i dynamiczne przyciski logowania/wylogowywania.
 
 ## Props
-| Name | Type   | Description         |
-| ---- | ------ | ------------------- |
-| text | string | Header display text |
+- `title` – tekst nagłówka
 
-## Example
+## Funkcjonalność
+- Wbudowany stan logowania (`isLoggedIn`) zarządzany lokalnie.
+- Przycisk "Log in" loguje użytkownika.
+- Przycisk "Sign up" loguje i rejestruje użytkownika.
+- Przycisk "Log out" wylogowuje użytkownika.
+- Stan przycisków zmienia się dynamicznie.
+
+## Przykład użycia
 ```tsx
-<Header text="Dashboard" />
+<Header title="Moja aplikacja" />
+```
 ```

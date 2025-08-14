@@ -1,7 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { fn } from 'storybook/test';
-
 import { Header } from './Header';
 
 const meta = {
@@ -14,9 +12,7 @@ const meta = {
     layout: 'fullscreen',
   },
   args: {
-    onLogin: fn(),
-    onLogout: fn(),
-    onCreateAccount: fn(),
+    // Add only properties defined in HeaderProps here
   },
 } satisfies Meta<typeof Header>;
 
@@ -24,9 +20,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const LoggedIn: Story = {
-  args: {
-    isLoggedIn: true,
-  },
+  args: {},
 };
 
-export const LoggedOut: Story = {};
+export const Render: Story = {};

@@ -1,3 +1,5 @@
+@import './styles/tokens.css';
+
 #root {
   max-width: 1280px;
   margin: 0 auto;
@@ -11,17 +13,20 @@
   will-change: filter;
   transition: filter 300ms;
 }
+
 .logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+  filter: drop-shadow(0 0 2em var(--color-primary-aa, #646cffaa));
 }
+
 .logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+  filter: drop-shadow(0 0 2em var(--color-react-aa, #61dafbaa));
 }
 
 @keyframes logo-spin {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -35,8 +40,12 @@
 
 .card {
   padding: 2em;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 4px var(--color-shadow);
 }
 
 .read-the-docs {
-  color: #888;
+  color: var(--color-muted, #888);
 }

@@ -1,8 +1,46 @@
+@import '../../styles/tokens.css';
+
+.storybook-header .login-btn {
+  background: var(--color-primary);
+  color: var(--color-text-light);
+  border: none;
+  box-shadow: 0 2px 8px var(--color-shadow);
+  font-weight: 600;
+  padding: 6px 18px;
+  border-radius: 20px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.storybook-header .login-btn:hover,
+.storybook-header .login-btn:focus {
+  background: var(--color-primary-hover);
+  color: var(--color-text-light);
+  outline: none;
+}
+
+.storybook-header .logout-btn {
+  background: var(--color-primary);
+  color: var(--color-text-light);
+  border: none;
+  box-shadow: 0 2px 8px var(--color-shadow);
+  font-weight: 600;
+  padding: 6px 18px;
+  border-radius: 20px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.storybook-header .logout-btn:hover,
+.storybook-header .logout-btn:focus {
+  background: var(--color-primary-hover);
+  color: var(--color-text-light);
+  outline: none;
+}
+
 .storybook-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid var(--color-border);
   padding: 15px 20px;
   font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
@@ -21,12 +59,12 @@
   line-height: 1;
 }
 
-.storybook-header button + button {
+.storybook-header button+button {
   margin-left: 10px;
 }
 
 .storybook-header .welcome {
   margin-right: 10px;
-  color: #333;
+  color: var(--color-text);
   font-size: 14px;
 }
