@@ -70,3 +70,43 @@ export function MyButton() {
 - Reference assets via import, not direct URLs.
 - Extend linting via README instructions if needed.
 - No custom business logic or API integration present; keep logic simple and local.
+
+---
+
+## Component Structure & Automation
+
+- **Each component must be in its own subfolder in `src/components/ComponentName/`.**
+- For every component, create:
+  - `ComponentName.tsx` — main component file
+  - `ComponentName.test.tsx` — test file (unit/integration)
+  - `ComponentName.stories.tsx` — Storybook file
+  - `ComponentName.docs.md` — documentation file
+- When refactoring a component, automatically update all related files in its subfolder.
+- Add an `index.ts` file in each component folder to export the component:
+  ```ts
+  export * from "./ComponentName";
+  ```
+- In the parent `src/components/` folder, maintain an `index.ts` that re-exports all components:
+  ```ts
+  export * from "./ComponentA";
+  export * from "./ComponentB";
+  // ...
+  ```
+- Example folder structure:
+  ```
+  src/components/
+    Button/
+      Button.tsx
+      Button.test.tsx
+      Button.stories.tsx
+      Button.docs.md
+      index.ts
+    Card/
+      Card.tsx
+      Card.test.tsx
+      Card.stories.tsx
+      Card.docs.md
+      index.ts
+    index.ts
+  ```
+- Always keep documentation, stories, and tests in sync with the component code.
