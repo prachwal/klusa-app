@@ -1,23 +1,57 @@
-import React from 'react';
-
-import { Button } from '../Button/Button';
+/**
+ * @fileoverview Komponent nagłówka aplikacji KLUSA.
+ * @packageDocumentation
+ */
 import './header.css';
+import { Button } from '../index'; // Upewnij się, że importujesz Button z właściwej ścieżki
 
-type User = {
-    name: string;
-};
-
+/**
+ * Props dla komponentu Header.
+ * @public
+ */
 export interface HeaderProps {
-    user?: User;
-    onLogin?: () => void;
+    /**
+     * Tekst nagłówka do wyświetlenia.
+     */
+    title?: string;
+
+    /**
+     * Funkcja wywoływana po kliknięciu przycisku "Log out".
+     */
     onLogout?: () => void;
+
+    /**
+     * Funkcja wywoływana po kliknięciu przycisku "Log in".
+     */
+    onLogin?: () => void;
+
+    /**
+     * Funkcja wywoływana po kliknięciu przycisku "Sign up".
+     */
     onCreateAccount?: () => void;
+
+    /**
+     * Czy użytkownik jest zalogowany.
+     */
+    isLoggedIn?: boolean;
 }
 
-export const Header = ({ user, onLogin, onLogout, onCreateAccount }: HeaderProps) => (
-    <header>
-        <div className="storybook-header">
-            <div>
+/**
+ * Komponent nagłówka aplikacji. Wyświetla tytuł, logo i przyciski logowania/wylogowywania.
+ * @example
+ * <Header title="Moja aplikacja" isLoggedIn={true} onLogout={() => {}} />
+ * @public
+ */
+export function Header({
+    title = 'KLUSA-APP',
+    isLoggedIn = false,
+    onLogout,
+    onLogin,
+    onCreateAccount,
+}: HeaderProps) {
+    return (
+        <header className="header" aria-label="Nagłówek aplikacji">
+            <div className="storybook-header">
                 <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
                     <g fill="none" fillRule="evenodd">
                         <path
@@ -34,16 +68,9 @@ export const Header = ({ user, onLogin, onLogout, onCreateAccount }: HeaderProps
                         />
                     </g>
                 </svg>
-                <h1>Acme</h1>
-            </div>
-            <div>
-                {user ? (
-                    <>
-                        <span className="welcome">
-                            Welcome, <b>{user.name}</b>!
-                        </span>
-                        <Button size="small" onClick={onLogout} label="Log out" />
-                    </>
+                <h1>{title}</h1>
+                {isLoggedIn ? (
+                    <Button size="small" onClick={onLogout} label="Log out" />
                 ) : (
                     <>
                         <Button size="small" onClick={onLogin} label="Log in" />
@@ -51,6 +78,6 @@ export const Header = ({ user, onLogin, onLogout, onCreateAccount }: HeaderProps
                     </>
                 )}
             </div>
-        </div>
-    </header>
-);
+        </header>
+    );
+}

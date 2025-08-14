@@ -24,4 +24,12 @@ dist-ssr
 *.sw?
 
 *storybook.log
+build-report-*
+
 storybook-static
+coverage
+public/storybook/
+public/coverage/
+# TypeDoc output
+public/docs/
+public/docs/api/

@@ -75,6 +75,13 @@ export function MyButton() {
 
 ## Component Structure & Automation
 
+## TSDoc Commenting Requirement
+
+- **All TypeScript files (`.ts`, `.tsx`) must be fully commented using TSDoc format.**
+- Every exported function, class, interface, type, and component must have a TSDoc block describing its purpose, parameters, return values, and usage examples.
+- Use tags such as `@fileoverview`, `@packageDocumentation`, `@public`, `@param`, `@returns`, `@example`, `@see`, `@deprecated` as appropriate.
+- Comments must be kept up to date with code changes.
+
 - **Each component must be in its own subfolder in `src/components/ComponentName/`.**
 - For every component, create:
   - `ComponentName.tsx` — main component file

@@ -1,24 +1,30 @@
-import React from 'react';
+/**
+ * @fileoverview Komponent strony w KLUSA-APP.
+ * @packageDocumentation
+ */
 
+import { useState } from 'react';
 import { Header } from '../Header/Header';
 import './page.css';
 
-type User = {
-    name: string;
-};
 
-export const Page: React.FC = () => {
-    const [user, setUser] = React.useState<User>();
+/**
+ * Komponent Page – prezentuje przykładową stronę z nagłówkiem i treścią oraz obsługą logowania.
+ * @example
+ * <Page />
+ * @public
+ */
+export function Page() {
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
 
     return (
         <article>
             <Header
-                user={user}
-                onLogin={() => setUser({ name: 'Jane Doe' })}
-                onLogout={() => setUser(undefined)}
-                onCreateAccount={() => setUser({ name: 'Jane Doe' })}
+                isLoggedIn={isLoggedIn}
+                onLogin={() => setIsLoggedIn(true)}
+                onLogout={() => setIsLoggedIn(false)}
+                onCreateAccount={() => setIsLoggedIn(true)}
             />
-
             <section className="storybook-page">
                 <h2>Pages in Storybook</h2>
                 <p>
@@ -70,4 +76,4 @@ export const Page: React.FC = () => {
             </section>
         </article>
     );
-};
+}

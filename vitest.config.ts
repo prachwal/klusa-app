@@ -16,7 +16,20 @@ export default defineConfig({
         globals: true,
         setupFiles: ['./src/setupTests.ts'],
         coverage: {
-            reporter: ['text', 'json', 'html']
+            reporter: [
+                ['text'],
+                ['json', { outDir: 'public/coverage' }],
+                ['html', { outDir: 'public/coverage' }]
+            ],
+            // Pokrycie testami: ignoruj pliki index.ts, style, dokumentację
+            exclude: [
+                '**/index.ts',
+                '**/*.css',
+                '**/*.md',
+                '**/vite-env.d.ts',
+                '**/setupTests.ts',
+                '**/stories/**',
+            ],
         },
         projects: [{
             extends: true,

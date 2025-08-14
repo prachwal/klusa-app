@@ -1,37 +1,53 @@
-import React from 'react';
+
+/**
+ * @fileoverview Komponent przycisku do interakcji użytkownika w KLUSA-APP.
+ * @packageDocumentation
+ */
 
 import './button.css';
 
+/**
+ * Props dla komponentu Button.
+ * @public
+ */
 export interface ButtonProps {
-  /** Is this the principal call to action on the page? */
-  primary?: boolean;
-  /** What background color to use */
-  backgroundColor?: string;
-  /** How large should the button be? */
-  size?: 'small' | 'medium' | 'large';
-  /** Button contents */
-  label: string;
-  /** Optional click handler */
-  onClick?: () => void;
+    /** Czy przycisk jest głównym CTA na stronie? */
+    primary?: boolean;
+    /** Kolor tła przycisku */
+    backgroundColor?: string;
+    /** Rozmiar przycisku */
+    size?: 'small' | 'medium' | 'large';
+    /** Treść przycisku */
+    label: string;
+    /** Obsługa kliknięcia */
+    onClick?: () => void;
 }
 
-/** Primary UI component for user interaction */
-export const Button = ({
-  primary = false,
-  size = 'medium',
-  backgroundColor,
-  label,
-  ...props
-}: ButtonProps) => {
-  const mode = primary ? 'storybook-button--primary' : 'storybook-button--secondary';
-  return (
-    <button
-      type="button"
-      className={['storybook-button', `storybook-button--${size}`, mode].join(' ')}
-      style={{ backgroundColor }}
-      {...props}
-    >
-      {label}
-    </button>
-  );
-};
+/**
+ * Komponent przycisku. Służy do interakcji użytkownika.
+ * @example
+ * <Button label="Kliknij mnie" onClick={() => alert('Klik!')} />
+ * @public
+ */
+export function Button({
+    primary = false,
+    size = 'medium',
+    backgroundColor,
+    label,
+    onClick,
+    ...props
+}: ButtonProps) {
+    const mode = primary ? 'storybook-button--primary' : 'storybook-button--secondary';
+    return (
+        <button
+            type="button"
+            className={['storybook-button', `storybook-button--${size}`, mode].join(' ')}
+            style={{ backgroundColor }}
+            onClick={onClick}
+            {...props}
+            aria-label={label}
+        >
+            {label}
+        </button>
+    );
+}

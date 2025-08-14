@@ -1,0 +1,28 @@
+{
+  "entryPoints": ["src"],
+  "entryPointStrategy": "expand",
+  "out": "public/docs/api",
+  "gitRevision": "main",
+  "gitRemote": "origin",
+  "tsconfig": "./tsconfig.app.json",
+  "exclude": [
+    "src/node_modules/*",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.stories.tsx",
+    "**/*.docs.md",
+    "**/*.css",
+    "**/*.d.ts",
+    "**/vite-env.d.ts",
+    "**/setupTests.ts",
+    "**/index.ts",
+    "**/dist/**",
+    "**/.storybook/**",
+    "**/public/**",
+    "**/coverage/**",
+    "**/eslint.config.js",
+    "**/vite.config.ts",
+    "**/vitest.config.ts",
+    "**/tsconfig*.json"
+  ]
+}

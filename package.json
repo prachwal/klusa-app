@@ -11,10 +11,11 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "docs": "typedoc --options typedoc.json"
   },
   "dependencies": {
-    "markdown-to-jsx": "^7.7.13",
+    "markdown-to-jsx": "7.7.13",
     "react": "19.1.1",
     "react-dom": "19.1.1"
   },
@@ -46,6 +47,8 @@
     "typescript": "5.9.2",
     "typescript-eslint": "8.39.1",
     "vite": "7.1.2",
-    "vitest": "3.2.4"
+    "vitest": "3.2.4",
+    "typedoc": "0.28.10",
+    "tsdoc": "0.0.4"
   }
 }
